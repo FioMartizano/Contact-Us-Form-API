@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<title>Contact Us</title>
+
+<head>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <section class="Form">
+        <h1>Contact Us!</h1>
+
+
+        <form action="https://sheetdb.io/api/v1/37zohhr78tn06" method="POST" id="sheetdb-form">
+            <div class="label">
+                First Name: <input name="data[FirstName]" placeholder="John">
+                <br>
+            </div>
+
+            <div class="label">
+            Last Name: <input name="data[LastName]"  placeholder="Doe">
+            <br>
+            </div>
+
+            <div class="label">
+            Email: <input name="data[Email]"  placeholder="johndoe@gmail.com">
+            <br>
+            </div>
+
+            <div class="label">
+            Phone: <input name="data[Phone]" >
+            <br>
+            </div>
+
+            <div class="label">
+            Message: <textarea name="data[Message]" rows="10" cols="30" class="textbox"
+                placeholder="Send us a message!"></textarea><br>
+            </div>
+
+
+            <button class = "submit_button" type="submit">Submit</button>
+
+        </form>
+
+    </div>
+    </section>
+
+    <script>
+        var form = document.getElementById('sheetdb-form');
+        form.addEventListener("submit", e => {
+            e.preventDefault();
+            fetch(form.action, {
+                method: "POST",
+                body: new FormData(document.getElementById("sheetdb-form")),
+            }).then(
+                response => response.json()
+            ).then((html) => {
+                //codes
+
+                alert('Success!')
+            })
+        })
+    </script>
+
+
+</body>
+
+</html>
